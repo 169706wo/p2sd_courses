@@ -1,8 +1,13 @@
+"use client";
+
 import LoginModal from "@/components/LoginModal";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
 export default function AuthPage() {
+  const router = useRouter();
+
   return (
     <div className="min-h-screen bg-[#f4f4f5] dark:bg-[#09090b] flex flex-col items-center justify-center p-4">
       {/* 뒤로가기 버튼 */}
@@ -15,7 +20,7 @@ export default function AuthPage() {
       </Link>
 
       {/* Auth 단독 페이지에서도 동일한 모달 팝업 형태로 디자인 렌더링 */}
-      <LoginModal isOpen={true} onClose={() => {}} />
+      <LoginModal isOpen={true} onClose={() => router.push("/")} />
     </div>
   );
 }
